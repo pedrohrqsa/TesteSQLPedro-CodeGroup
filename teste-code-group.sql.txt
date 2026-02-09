@@ -1,0 +1,69 @@
+
+-- challenge by coodesh:  
+
+--LISTA TODOS OS CLIENTES QUE NAO REALIZARAM UMA COMPRA
+SELECT 
+    c.customer_id,
+    c.first_name,
+    c.lastname,
+    c.email
+FROM customers c
+LEFT JOIN orders o 
+    ON o.customer_id = c.customer_id
+    WHERE o.order_id ISNULL;
+------------------------------------------------------
+--LISTA TODOS PRODUTOS QUE NAO TENHAM SIDOS COMPRADOS
+
+SELECT 
+    p.product_id,
+    p.product_name
+FROM products p 
+LEFT JOIN order_items u
+    ON u.product_id = p.product_id
+WHERE u.product_id IS NULL;
+---------------------------------------------
+--LISTA PRODUTOS SEM ESTOQUE
+
+SELECT 
+    p.product_id,
+    p.product_name
+FROM products p 
+LEFT JOIN stocks s
+    ON s.product_id = p.product_id
+WHERE s.product_id IS NULL;
+--------------------------------------------------------
+--AGRUPA QNTE DE VENDAS DE UMA
+-- DETERMINADA MARCA POR LOJA
+SELECT 
+    st.store_name,
+    b.brand_name
+    SUM(U.quantity) as total_vendas
+FROM orders_items u
+
+INNER JOIN orders o 
+    ON o.orders_id = u.order_id
+
+INNER JOIN stores st
+     on st.store_id = o.store_id
+
+INNER JOIN products p 
+    on p.product_id = u.product_id
+
+INNER JOIN brands b 
+    on b.brand_id = p.brand_id
+
+--filtra marca especifica
+-- where b.brand_name ='nome da marca'
+---------------------------------------
+
+--LISTA FUNCIONARIOS QUE NAO ESTAO RELACIONADOS A PEDIDOS
+
+SELECT 
+    s.staff_id,
+    s.first_name,
+    s.last_name,
+    s.email
+FROM staffs s 
+LEFT JOIN orders o
+    ON o.staff_id = s.staff_id
+WHERE o.order_id IS NULL;
